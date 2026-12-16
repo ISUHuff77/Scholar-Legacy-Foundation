@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate • The Scholar Legacy Foundation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center">
+          <i class="fas fa-graduation-cap text-emerald-600 text-3xl mr-3"></i>
+          <span class="font-bold text-xl text-gray-800">The Scholar Legacy Foundation</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="index.html" class="text-gray-600 hover:text-emerald-600">Home</a>
+          <a href="about.html" class="text-gray-600 hover:text-emerald-600">About</a>
+          <a href="contact.html" class="text-gray-600 hover:text-emerald-600">Contact</a>
+          <a href="donate.html" class="px-5 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition">Donate Now</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Donation Content -->
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-bold mb-3">Make a Gift Today</h1>
+      <p class="text-gray-600">Your donation supports Montessori education and creates lasting legacies for children.</p>
+    </div>
+
+    <div class="bg-white border rounded-2xl p-8 shadow max-w-md mx-auto">
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Donation Amount</label>
+        <div class="grid grid-cols-4 gap-3 mb-4">
+          <button onclick="selectAmount(25)" class="amount-btn border px-4 py-3 rounded-lg hover:bg-emerald-50 transition">\$25</button>
+          <button onclick="selectAmount(50)" class="amount-btn border px-4 py-3 rounded-lg hover:bg-emerald-50 transition">\$50</button>
+          <button onclick="selectAmount(100)" class="amount-btn border px-4 py-3 rounded-lg hover:bg-emerald-50 transition">\$100</button>
+          <button onclick="selectAmount(250)" class="amount-btn border px-4 py-3 rounded-lg hover:bg-emerald-50 transition">\$250</button>
+        </div>
+        <div class="relative">
+          <div class="absolute left-4 top-3 text-gray-500">$</div>
+          <input id="customAmount" type="number" placeholder="Other amount" class="w-full border rounded-lg pl-8 py-3 focus:outline-none focus:border-emerald-500">
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Frequency</label>
+        <div class="flex gap-4">
+          <label class="flex items-center"><input type="radio" name="type" value="one-time" checked class="mr-2"> One-time</label>
+          <label class="flex items-center"><input type="radio" name="type" value="monthly" class="mr-2"> Monthly</label>
+        </div>
+      </div>
+
+      <button onclick="donate()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 rounded-xl transition text-lg">
+        Proceed to Secure Checkout
+      </button>
+      
+      <p class="text-xs text-gray-500 mt-4 text-center">Secure checkout via Stripe or PayPal. Your data is never stored on this site.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm text-gray-400">
+      © 2026 The Scholar Legacy Foundation • Tax-deductible donations • EIN: XX-XXXXXXX
+    </div>
+  </footer>
+
+  <script>
+    function selectAmount(amount) {
+      document.getElementById('customAmount').value = amount;
+    }
+
+    function donate() {
+      const amount = document.getElementById('customAmount').value;
+      const type = document.querySelector('input[name="type"]:checked').value;
+
+      if (!amount || amount <= 0) {
+        alert('Please enter a valid donation amount.');
+        return;
+      }
+
+      // TODO: Replace with your real Stripe or PayPal link
+      alert(`Thank you! Redirecting to secure checkout for $${amount} ${type} donation...`);
+      // Example real link:
+      // window.location.href = `https://buy.stripe.com/xxxx?amount=${amount}&type=${type}`;
+    }
+  </script>
+</body>
+</html>
